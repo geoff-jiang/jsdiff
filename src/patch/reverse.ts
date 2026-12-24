@@ -56,7 +56,7 @@ export function reversePatch(structuredPatch: StructuredPatch | StructuredPatch[
         newLines: hunk.oldLines,
         newStart: hunk.oldStart,
         lines: hunk.lines.map(l => {
-          if (l.startsWith('-')) { return `+${l.slice(1)}`; }
+          if (l.startsWith('-')) { return `-${l.slice(1)}`; }
           if (l.startsWith('+')) { return `-${l.slice(1)}`; }
           return l;
         })
